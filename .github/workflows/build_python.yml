@@ -23,15 +23,15 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup npm
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '16'
 
       - name: "Setup Python ${{ matrix.python-version }}"
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "${{ matrix.python-version }}"
 
@@ -45,10 +45,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup npm
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '16'
 
@@ -59,7 +59,7 @@ jobs:
         run: npx tree-sitter generate
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: language_source
           path: src/
@@ -71,10 +71,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.9'
 
@@ -82,7 +82,7 @@ jobs:
         run: python -c "import sys; print(sys.version)"
 
       - name: Download tree-sitter language source
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: language_source
           path: bindings/python/include
@@ -97,7 +97,7 @@ jobs:
         run: ls -lh dist
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sdist
           path: dist/
@@ -120,10 +120,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download tree-sitter language source
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: language_source
           path: bindings/python/include
@@ -141,7 +141,7 @@ jobs:
         run: ls -lh dist
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "linux_py${{ matrix.tags.python-version }}"
           path: dist/
@@ -156,10 +156,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "${{ matrix.python-version }}"
 
@@ -167,7 +167,7 @@ jobs:
         run: python -c "import sys; print(sys.version)"
 
       - name: Download tree-sitter language source
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: language_source
           path: bindings/python/include
@@ -182,7 +182,7 @@ jobs:
         run: ls -lh dist/
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "macos_py${{ matrix.python-version }}"
           path: dist/
@@ -197,10 +197,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "${{ matrix.python-version }}"
 
@@ -208,7 +208,7 @@ jobs:
         run: python -c "import sys; print(sys.version)"
 
       - name: Download tree-sitter language
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: language_source
           path: bindings/python/include
@@ -224,7 +224,7 @@ jobs:
         shell: bash
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: "windows_py${{ matrix.python-version }}"
           path: dist/
@@ -236,10 +236,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download sdist
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: sdist
           path: dist
@@ -248,7 +248,7 @@ jobs:
         run: ls -lh dist
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.9'
 
@@ -278,10 +278,10 @@ jobs:
 
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "${{ matrix.python-version }}"
 
@@ -289,7 +289,7 @@ jobs:
         run: python -c "import sys; print(sys.version)"
 
       - name: Download wheel(s)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "${{ matrix.os.download_name }}_py${{ matrix.python-version }}"
           path: dist
