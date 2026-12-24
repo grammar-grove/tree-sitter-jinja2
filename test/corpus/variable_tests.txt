@@ -57,7 +57,8 @@ nested containers with variables
   (list
     (dict
       (pair
-        (lit_string)
+        (lit_string
+          (string_content))
         (identifier)))
     (list
       (identifier)
@@ -78,7 +79,8 @@ mixed literal and variable arguments
       (identifier)
       (bool)
       (bool)
-      (lit_string)
+      (lit_string
+        (string_content))
       (integer)
       (float))))
 

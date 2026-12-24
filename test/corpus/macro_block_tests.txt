@@ -46,11 +46,13 @@ other as (
     (argument_list
       (kwarg
         (identifier)
-        (lit_string))))
+        (lit_string
+          (string_content)))))
   (fn_call
     (identifier)
     (argument_list
-      (lit_string)))
+      (lit_string
+        (string_content))))
   (jinja_expression
     (tag_name)))
 

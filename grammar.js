@@ -366,7 +366,16 @@ module.exports = grammar({
     // Adjacent literals are concatenated, as in Python.
     lit_string: ($) => prec.right(repeat1($._string)),
 
-    _string: (_) => token(choice(/'([^'\\]|\\(.|\r?\n))*'/, /"([^"\\]|\\(.|\r?\n))*"/)),
+    // The content is a node, so that a query can capture a template path without its quotes. Its precedence keeps
+    // `{#` and leading spaces inside a string from being read as a comment or whitespace.
+    _string: ($) =>
+      choice(
+        seq("'", optional(alias($._single_quoted_content, $.string_content)), token.immediate("'")),
+        seq('"', optional(alias($._double_quoted_content, $.string_content)), token.immediate('"')),
+      ),
+
+    _single_quoted_content: (_) => token.immediate(prec(1, /([^'\\]|\\(.|\r?\n))+/)),
+    _double_quoted_content: (_) => token.immediate(prec(1, /([^"\\]|\\(.|\r?\n))+/)),
 
     bool: (_) => choice("true", "false", "True", "False"),
 

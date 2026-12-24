@@ -10,7 +10,8 @@ select * from {{ ref('my_table') }}
   (fn_call
     (identifier)
     (argument_list
-      (lit_string))))
+      (lit_string
+        (string_content)))))
 
 ==================
 Ref with identifier argument
@@ -40,7 +41,8 @@ Config with one kwarg
     (argument_list
       (kwarg
         (identifier)
-        (lit_string)))))
+        (lit_string
+          (string_content))))))
 
 ==================
 Config with two kwargs
@@ -56,10 +58,12 @@ Config with two kwargs
     (argument_list
       (kwarg
         (identifier)
-        (lit_string))
+        (lit_string
+          (string_content)))
       (kwarg
         (identifier)
-        (lit_string)))))
+        (lit_string
+          (string_content))))))
 
 ==================
 Fn with a kwarg, string lit, list, and dict
@@ -80,15 +84,21 @@ Fn with a kwarg, string lit, list, and dict
     (argument_list
       (kwarg
         (identifier)
-        (lit_string))
-      (lit_string)
+        (lit_string
+          (string_content)))
+      (lit_string
+        (string_content))
       (dict
         (pair
-          (lit_string)
-          (lit_string)))
+          (lit_string
+            (string_content))
+          (lit_string
+            (string_content))))
       (list
-        (lit_string)
-        (lit_string)))))
+        (lit_string
+          (string_content))
+        (lit_string
+          (string_content))))))
 
 ==================
 parses other fn names
@@ -120,11 +130,13 @@ join {{ ref('y') }}
   (fn_call
     (identifier)
     (argument_list
-      (lit_string)))
+      (lit_string
+        (string_content))))
   (fn_call
     (identifier)
     (argument_list
-      (lit_string))))
+      (lit_string
+        (string_content)))))
 
 ==================
 bool args

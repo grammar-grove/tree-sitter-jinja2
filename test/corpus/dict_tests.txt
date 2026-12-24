@@ -9,13 +9,18 @@ floating dict
 (source_file
   (dict
     (pair
-      (lit_string)
-      (lit_string))
+      (lit_string
+        (string_content))
+      (lit_string
+        (string_content)))
     (pair
-      (lit_string)
+      (lit_string
+        (string_content))
       (list
-        (lit_string)
-        (lit_string)))))
+        (lit_string
+          (string_content))
+        (lit_string
+          (string_content))))))
 
 ==================
 dict as arg
@@ -29,11 +34,14 @@ dict as arg
   (fn_call
     (identifier)
     (argument_list
-      (lit_string)
+      (lit_string
+        (string_content))
       (dict
         (pair
-          (lit_string)
-          (lit_string))))))
+          (lit_string
+            (string_content))
+          (lit_string
+            (string_content)))))))
 
 ==================
 proper config call
@@ -51,8 +59,10 @@ proper config call
         (identifier)
         (dict
           (pair
-            (lit_string)
-            (lit_string)))))))
+            (lit_string
+              (string_content))
+            (lit_string
+              (string_content))))))))
 
 ==================
 dict spread over lines
@@ -68,10 +78,13 @@ dict spread over lines
 (source_file
   (dict
     (pair
-      (lit_string)
-      (lit_string))
+      (lit_string
+        (string_content))
+      (lit_string
+        (string_content)))
     (pair
-      (lit_string)
+      (lit_string
+        (string_content))
       (list))))
 
 ==================
@@ -85,8 +98,10 @@ dict with bools
 (source_file
   (dict
     (pair
-      (lit_string)
+      (lit_string
+        (string_content))
       (bool))
     (pair
-      (lit_string)
+      (lit_string
+        (string_content))
       (bool))))

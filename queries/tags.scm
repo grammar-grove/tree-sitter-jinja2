@@ -21,13 +21,13 @@
     attribute: (identifier) @name)) @reference.call
 
 (extends_statement
-  template: (lit_string) @name) @reference.module
+  template: (lit_string (string_content) @name)) @reference.module
 
 (include_statement
-  template: (lit_string) @name) @reference.module
+  template: (lit_string (string_content) @name)) @reference.module
 
 (import_statement
-  template: (lit_string) @name) @reference.module
+  template: (lit_string (string_content) @name)) @reference.module
 
 (from_import_statement
-  template: (lit_string) @name) @reference.module
+  template: (lit_string (string_content) @name)) @reference.module

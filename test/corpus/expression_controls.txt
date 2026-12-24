@@ -13,10 +13,12 @@ nested calls
       (fn_call
         (identifier)
         (argument_list
-          (lit_string)))
+          (lit_string
+            (string_content))))
       (kwarg
         (identifier)
-        (lit_string)))))
+        (lit_string
+          (string_content))))))
 
 ==================
 literal containers
@@ -30,8 +32,10 @@ literal containers
   (list
     (dict
       (pair
-        (lit_string)
-        (lit_string)))
+        (lit_string
+          (string_content))
+        (lit_string
+          (string_content))))
     (list
       (bool)
       (integer))))

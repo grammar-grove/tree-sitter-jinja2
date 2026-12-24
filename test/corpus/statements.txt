@@ -40,7 +40,8 @@ call block with caller arguments
         (identifier)
         (kwarg
           (identifier)
-          (lit_string))))
+          (lit_string
+            (string_content)))))
     (attribute
       (identifier)
       (identifier))))
@@ -58,7 +59,8 @@ block and extends
 
 (source_file
   (extends_statement
-    (lit_string))
+    (lit_string
+      (string_content)))
   (block_statement
     (identifier)
     (fn_call
@@ -77,12 +79,15 @@ include
 
 (source_file
   (include_statement
-    (lit_string)
+    (lit_string
+      (string_content))
     (context_modifier))
   (include_statement
     (list
-      (lit_string)
-      (lit_string))
+      (lit_string
+        (string_content))
+      (lit_string
+        (string_content)))
     (context_modifier)))
 
 ==================
@@ -96,11 +101,13 @@ import and from import
 
 (source_file
   (import_statement
-    (lit_string)
+    (lit_string
+      (string_content))
     (identifier)
     (context_modifier))
   (from_import_statement
-    (lit_string)
+    (lit_string
+      (string_content))
     (imported_name
       (identifier)
       (identifier))
@@ -225,8 +232,10 @@ filter, with and autoescape blocks
     (filter_call
       (identifier)
       (argument_list
-        (lit_string)
-        (lit_string))))
+        (lit_string
+          (string_content))
+        (lit_string
+          (string_content)))))
   (with_statement
     (kwarg
       (identifier)

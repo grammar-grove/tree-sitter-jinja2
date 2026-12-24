@@ -1012,7 +1012,17 @@
   {
     "type": "lit_string",
     "named": true,
-    "fields": {}
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "string_content",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "macro_statement",
@@ -1597,6 +1607,10 @@
     "named": false
   },
   {
+    "type": "\"",
+    "named": false
+  },
+  {
     "type": "#}",
     "named": false
   },
@@ -1606,6 +1620,10 @@
   },
   {
     "type": "%}",
+    "named": false
+  },
+  {
+    "type": "'",
     "named": false
   },
   {
@@ -1868,6 +1886,10 @@
   {
     "type": "set",
     "named": false
+  },
+  {
+    "type": "string_content",
+    "named": true
   },
   {
     "type": "tag_name",

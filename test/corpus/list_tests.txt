@@ -8,9 +8,12 @@ list of string lits
 
 (source_file
   (list
-    (lit_string)
-    (lit_string)
-    (lit_string)))
+    (lit_string
+      (string_content))
+    (lit_string
+      (string_content))
+    (lit_string
+      (string_content))))
 
 ==================
 empty list
@@ -33,9 +36,12 @@ list with trailing comma
 
 (source_file
   (list
-    (lit_string)
-    (lit_string)
-    (lit_string)))
+    (lit_string
+      (string_content))
+    (lit_string
+      (string_content))
+    (lit_string
+      (string_content))))
 
 ==================
 config with list of string lits
@@ -57,16 +63,21 @@ config with list of string lits
     (argument_list
       (kwarg
         (identifier)
-        (lit_string))
+        (lit_string
+          (string_content)))
       (kwarg
         (identifier)
-        (lit_string))
+        (lit_string
+          (string_content)))
       (kwarg
         (identifier)
         (list
-          (lit_string)
-          (lit_string)
-          (lit_string))))))
+          (lit_string
+            (string_content))
+          (lit_string
+            (string_content))
+          (lit_string
+            (string_content)))))))
 
 ==================
 deeply nested lists and dicts
@@ -80,17 +91,24 @@ deeply nested lists and dicts
   (list
     (dict
       (pair
-        (lit_string)
+        (lit_string
+          (string_content))
         (list
-          (lit_string)
+          (lit_string
+            (string_content))
           (dict
             (pair
-              (lit_string)
-              (lit_string))))))
+              (lit_string
+                (string_content))
+              (lit_string
+                (string_content)))))))
     (list
-      (lit_string)
-      (lit_string)
-      (lit_string))))
+      (lit_string
+        (string_content))
+      (lit_string
+        (string_content))
+      (lit_string
+        (string_content)))))
 
 ==================
 list with booleans
@@ -104,4 +122,5 @@ list with booleans
   (list
     (bool)
     (bool)
-    (lit_string)))
+    (lit_string
+      (string_content))))

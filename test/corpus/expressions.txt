@@ -16,7 +16,8 @@ attributes, subscripts and slices
               (identifier)
               (identifier))
             (identifier))
-          (lit_string))
+          (lit_string
+            (string_content)))
         (slice
           (integer)
           (integer)))
@@ -39,8 +40,10 @@ method call
         (identifier)
         (identifier))
       (argument_list
-        (lit_string)
-        (lit_string)))
+        (lit_string
+          (string_content))
+        (lit_string
+          (string_content))))
     (argument_list
       (identifier)
       (splat
@@ -65,7 +68,8 @@ filters and tests
         (identifier)
         (identifier)
         (argument_list
-          (lit_string)))
+          (lit_string
+            (string_content))))
       (identifier))
     (identifier))
   (binary_expression
@@ -106,7 +110,8 @@ operator precedence
             (binary_expression
               (identifier)
               (integer)))
-          (lit_string)))
+          (lit_string
+            (string_content))))
       (identifier))
     (identifier)))
 
@@ -151,7 +156,9 @@ whitespace control, signs and literals
     (integer))
   (none)
   (bool)
-  (lit_string)
+  (lit_string
+    (string_content)
+    (string_content))
   (integer)
   (float))
 

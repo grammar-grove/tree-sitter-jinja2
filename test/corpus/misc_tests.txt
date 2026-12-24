@@ -18,7 +18,8 @@ some text {{ 'floating lit' }} more text {{ config() }} text.
 ---
 
 (source_file
-  (lit_string)
+  (lit_string
+    (string_content))
   (fn_call
     (identifier)
     (argument_list)))

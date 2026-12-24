@@ -9,8 +9,10 @@ only jinja syntax in top-level quotes is parsed
 ---
 
 (source_file
-  (lit_string)
-  (lit_string))
+  (lit_string
+    (string_content))
+  (lit_string
+    (string_content)))
 
 ==================
 python string escapes work
@@ -22,8 +24,10 @@ python string escapes work
 ---
 
 (source_file
-  (lit_string)
-  (lit_string))
+  (lit_string
+    (string_content))
+  (lit_string
+    (string_content)))
 
 ==================
 the kind of quotes you use don't matter
@@ -35,5 +39,25 @@ the kind of quotes you use don't matter
 ---
 
 (source_file
-  (lit_string)
-  (lit_string))
+  (lit_string
+    (string_content))
+  (lit_string
+    (string_content)))
+
+==================
+string content without its quotes
+==================
+
+{% include " {# not a comment #}.html " %}
+{{ '' ~ 'it\'s' }}
+
+---
+
+(source_file
+  (include_statement
+    (lit_string
+      (string_content)))
+  (binary_expression
+    (lit_string)
+    (lit_string
+      (string_content))))
