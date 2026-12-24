@@ -7,8 +7,7 @@ bare words are identifiers
 ---
 
 (source_file
-  (identifier)
-)
+  (identifier))
 
 ==================
 multiple jinja calls
@@ -22,9 +21,7 @@ some text {{ 'floating lit' }} more text {{ config() }} text.
   (lit_string)
   (fn_call
     (identifier)
-    (argument_list)
-  )
-)
+    (argument_list)))
 
 ==================
 text with curlys works
@@ -39,22 +36,18 @@ some curlys { }
 ==================
 doesn't hang on the empty string
 ==================
+
 ---
 
 (source_file)
 
 ==================
 unclosed jinja calls fail
+:error
 ==================
 
 {{ fn() 
 
 ---
 
-(source_file
-  (fn_call
-    (identifier)
-    (argument_list)
-  )
-  (MISSING "}}")
-)
+

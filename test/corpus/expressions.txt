@@ -1,0 +1,166 @@
+==================
+attributes, subscripts and slices
+==================
+
+{{ a.b.c['d'][1:2][::2].0 }}
+
+---
+
+(source_file
+  (attribute
+    (subscript
+      (subscript
+        (subscript
+          (attribute
+            (attribute
+              (identifier)
+              (identifier))
+            (identifier))
+          (lit_string))
+        (slice
+          (integer)
+          (integer)))
+      (slice
+        (integer)))
+    (integer)))
+
+==================
+method call
+==================
+
+{{ adapter.dispatch('name', 'pkg')(x, *args, **kwargs) }}
+
+---
+
+(source_file
+  (fn_call
+    (fn_call
+      (attribute
+        (identifier)
+        (identifier))
+      (argument_list
+        (lit_string)
+        (lit_string)))
+    (argument_list
+      (identifier)
+      (splat
+        (identifier))
+      (splat
+        (identifier)))))
+
+==================
+filters and tests
+==================
+
+{{ x | default('a') | list|length }}
+{{ x is divisibleby 3 or y is not none and z is sameas(false) }}
+{{ -x | abs }}
+
+---
+
+(source_file
+  (filter_expression
+    (filter_expression
+      (filter_expression
+        (identifier)
+        (identifier)
+        (argument_list
+          (lit_string)))
+      (identifier))
+    (identifier))
+  (binary_expression
+    (test_expression
+      (identifier)
+      (identifier)
+      (integer))
+    (binary_expression
+      (test_expression
+        (identifier)
+        (none))
+      (test_expression
+        (identifier)
+        (identifier)
+        (argument_list
+          (bool)))))
+  (filter_expression
+    (unary_expression
+      (identifier))
+    (identifier)))
+
+==================
+operator precedence
+==================
+
+{{ a + b * c ** 2 ~ 'x' == d not in e }}
+
+---
+
+(source_file
+  (binary_expression
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (binary_expression
+              (identifier)
+              (integer)))
+          (lit_string)))
+      (identifier))
+    (identifier)))
+
+==================
+conditional expression and tuples
+==================
+
+{{ a if b else c }}
+{{ (), (1,), (1, 2) }}
+
+---
+
+(source_file
+  (conditional_expression
+    (identifier)
+    (identifier)
+    (identifier))
+  (tuple
+    (tuple)
+    (tuple
+      (integer))
+    (tuple
+      (integer)
+      (integer))))
+
+==================
+whitespace control, signs and literals
+==================
+
+{{- x - 1 -}}
+{{ x -1 }}
+{{ none }} {{ false }} {{ 'a' "b" }} {{ 1_000 }} {{ 1e3 }}
+
+---
+
+(source_file
+  (binary_expression
+    (identifier)
+    (integer))
+  (binary_expression
+    (identifier)
+    (integer))
+  (none)
+  (bool)
+  (lit_string)
+  (integer)
+  (float))
+
+==================
+text made of braces
+==================
+
+a { b {x} }} %} {
+
+---
+
+(source_file)

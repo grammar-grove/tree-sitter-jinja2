@@ -9,8 +9,9 @@ comments around jinja
 ---
 
 (source_file
+  (comment)
   (bool)
-)
+  (comment))
 
 ==================
 empty comment
@@ -23,8 +24,8 @@ empty comment
 ---
 
 (source_file
-  (bool)
-)
+  (comment)
+  (bool))
 
 ==================
 wild comment formatting
@@ -40,8 +41,8 @@ wild comment formatting
 
 (source_file
   (bool)
-  (bool)
-)
+  (comment)
+  (bool))
 
 ==================
 wild comment formatting
@@ -51,13 +52,24 @@ wild comment formatting
 
 ---
 
+(source_file
+  (comment))
+
+==================
+text ending in a bracket
+==================
+
+Text may end with a lone brace {
+
+---
+
 (source_file)
 
 ==================
-text ending in a bracket fails
+a comment that is never closed
+:error
 ==================
-I'd like this to work, but it doesn't rn and this test
-makes a note of that {
----
 
-(source_file (ERROR))
+{# {# {{ x }}
+
+---

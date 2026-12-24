@@ -7,8 +7,7 @@ common zero
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 trailing-point zero
@@ -19,8 +18,7 @@ trailing-point zero
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 leading-point zero
@@ -31,8 +29,7 @@ leading-point zero
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 pi
@@ -43,8 +40,7 @@ pi
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 exponent
@@ -55,8 +51,7 @@ exponent
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 negative exponent
@@ -67,8 +62,7 @@ negative exponent
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 negative
@@ -79,8 +73,7 @@ negative
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 negative leading point
@@ -91,8 +84,7 @@ negative leading point
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 exponent but no point
@@ -103,8 +95,7 @@ exponent but no point
 ---
 
 (source_file
-  (float)
-)
+  (float))
 
 ==================
 explicit positives
@@ -115,7 +106,4 @@ explicit positives
 ---
 
 (source_file
-  (float)
-)
-
-
+  (float))

@@ -7,8 +7,7 @@ bare variable
 ---
 
 (source_file
-  (identifier)
-)
+  (identifier))
 
 ==================
 quoted SQL template
@@ -24,8 +23,7 @@ TBLPROPERTIES ('k'='v');
 ---
 
 (source_file
-  (identifier)
-)
+  (identifier))
 
 ==================
 nested call with variable
@@ -42,16 +40,10 @@ nested call with variable
       (fn_call
         (identifier)
         (argument_list
-          (identifier)
-        )
-      )
+          (identifier)))
       (kwarg
         (identifier)
-        (identifier)
-      )
-    )
-  )
-)
+        (identifier)))))
 
 ==================
 nested containers with variables
@@ -66,15 +58,10 @@ nested containers with variables
     (dict
       (pair
         (lit_string)
-        (identifier)
-      )
-    )
+        (identifier)))
     (list
       (identifier)
-      (integer)
-    )
-  )
-)
+      (integer))))
 
 ==================
 mixed literal and variable arguments
@@ -93,10 +80,7 @@ mixed literal and variable arguments
       (bool)
       (lit_string)
       (integer)
-      (float)
-    )
-  )
-)
+      (float))))
 
 ==================
 multiple SQL placeholders
@@ -108,8 +92,7 @@ SELECT '{{bucket}}' AS a, '{{region}}' AS b
 
 (source_file
   (identifier)
-  (identifier)
-)
+  (identifier))
 
 ==================
 whitespace variable
@@ -120,8 +103,7 @@ whitespace variable
 ---
 
 (source_file
-  (identifier)
-)
+  (identifier))
 
 ==================
 raw invalid SQL remains text
@@ -142,5 +124,4 @@ original language pack variable smoke
 ---
 
 (source_file
-  (identifier)
-)
+  (identifier))

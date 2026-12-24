@@ -10,8 +10,7 @@ only jinja syntax in top-level quotes is parsed
 
 (source_file
   (lit_string)
-  (lit_string)
-)
+  (lit_string))
 
 ==================
 python string escapes work
@@ -24,8 +23,7 @@ python string escapes work
 
 (source_file
   (lit_string)
-  (lit_string)
-)
+  (lit_string))
 
 ==================
 the kind of quotes you use don't matter
@@ -38,5 +36,4 @@ the kind of quotes you use don't matter
 
 (source_file
   (lit_string)
-  (lit_string)
-)
+  (lit_string))

@@ -7,8 +7,7 @@ zero
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 verbose zero
@@ -19,8 +18,7 @@ verbose zero
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 negative zero
@@ -31,8 +29,7 @@ negative zero
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 leading zeros
@@ -43,8 +40,7 @@ leading zeros
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 large number
@@ -55,8 +51,7 @@ large number
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 negative number
@@ -67,8 +62,7 @@ negative number
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 pandigital number
@@ -79,8 +73,7 @@ pandigital number
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
 explicit positive
@@ -91,5 +84,4 @@ explicit positive
 ---
 
 (source_file
-  (integer)
-)
+  (integer))

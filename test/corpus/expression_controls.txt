@@ -13,16 +13,10 @@ nested calls
       (fn_call
         (identifier)
         (argument_list
-          (lit_string)
-        )
-      )
+          (lit_string)))
       (kwarg
         (identifier)
-        (lit_string)
-      )
-    )
-  )
-)
+        (lit_string)))))
 
 ==================
 literal containers
@@ -37,15 +31,10 @@ literal containers
     (dict
       (pair
         (lit_string)
-        (lit_string)
-      )
-    )
+        (lit_string)))
     (list
       (bool)
-      (integer)
-    )
-  )
-)
+      (integer))))
 
 ==================
 integer sign
@@ -56,11 +45,10 @@ integer sign
 ---
 
 (source_file
-  (integer)
-)
+  (integer))
 
 ==================
-arithmetic not supported
+arithmetic
 ==================
 
 {{ 1 + 2 }}
@@ -68,15 +56,12 @@ arithmetic not supported
 ---
 
 (source_file
-  (ERROR
+  (binary_expression
     (integer)
-    (UNEXPECTED ' ')
-  )
-  (integer)
-)
+    (integer)))
 
 ==================
-variable arithmetic not supported
+variable arithmetic
 ==================
 
 {{ bucket + 2 }}
@@ -84,15 +69,12 @@ variable arithmetic not supported
 ---
 
 (source_file
-  (ERROR
+  (binary_expression
     (identifier)
-    (UNEXPECTED ' ')
-  )
-  (integer)
-)
+    (integer)))
 
 ==================
-property access not supported
+property access
 ==================
 
 {{ config.bucket }}
@@ -100,15 +82,12 @@ property access not supported
 ---
 
 (source_file
-  (ERROR
+  (attribute
     (identifier)
-    (UNEXPECTED 'b')
-  )
-  (identifier)
-)
+    (identifier)))
 
 ==================
-filter not supported
+filter
 ==================
 
 {{ bucket | upper }}
@@ -116,75 +95,50 @@ filter not supported
 ---
 
 (source_file
-  (ERROR
+  (filter_expression
     (identifier)
-    (UNEXPECTED '|')
-  )
-  (identifier)
-)
+    (identifier)))
 
 ==================
 missing close
+:error
 ==================
 
 {{ bucket
 
 ---
 
-(source_file
-  (identifier)
-  (MISSING "}}")
-)
+
 
 ==================
 unclosed call
+:error
 ==================
 
 {{ outer(bucket }}
 
 ---
 
-(source_file
-  (fn_call
-    (identifier)
-    (argument_list
-      (identifier)
-      (MISSING ")")
-    )
-  )
-)
+
 
 ==================
 unclosed container
+:error
 ==================
 
 {{ [bucket, {'key': region] }}
 
 ---
 
-(source_file
-  (list
-    (identifier)
-    (dict
-      (pair
-        (lit_string)
-        (identifier)
-      )
-      (MISSING "}")
-    )
-  )
-)
+
 
 ==================
 incomplete expression
+:error
 ==================
 
 {{ }}
 
 ---
 
-(source_file
-  (bool
-    (MISSING "True")
-  )
-)
+

@@ -1,0 +1,17 @@
+{# comment #}
+{# <- comment #}
+{% if user is not defined %}
+{# ^ keyword #}
+{#    ^ variable #}
+{#            ^ keyword.operator #}
+{% macro field(name, size=20) %}
+{# ^ keyword #}
+{#       ^ function #}
+{#             ^ variable.parameter #}
+{#                        ^ number #}
+{% endmacro %}
+{% endif %}
+{{ user.name|upper ~ "x" }}
+{#      ^ property #}
+{#           ^ function #}
+{#                   ^ string #}

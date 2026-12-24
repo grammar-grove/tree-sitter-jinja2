@@ -1,0 +1,332 @@
+==================
+macro with parameters and defaults
+==================
+
+{% macro input(name, value='', size=20) -%}
+  <input name="{{ name }}">
+{%- endmacro input %}
+
+---
+
+(source_file
+  (macro_statement
+    (identifier)
+    (parameter_list
+      (identifier)
+      (kwarg
+        (identifier)
+        (lit_string))
+      (kwarg
+        (identifier)
+        (integer)))
+    (identifier)
+    (identifier)))
+
+==================
+call block with caller arguments
+==================
+
+{% call(user) render_dialog(users, class='box') %}{{ user.name }}{% endcall %}
+
+---
+
+(source_file
+  (call_statement
+    (parameter_list
+      (identifier))
+    (fn_call
+      (identifier)
+      (argument_list
+        (identifier)
+        (kwarg
+          (identifier)
+          (lit_string))))
+    (attribute
+      (identifier)
+      (identifier))))
+
+==================
+block and extends
+==================
+
+{% extends "base.html" %}
+{% block content scoped required %}
+  {{ super() }}
+{% endblock content %}
+
+---
+
+(source_file
+  (extends_statement
+    (lit_string))
+  (block_statement
+    (identifier)
+    (fn_call
+      (identifier)
+      (argument_list))
+    (identifier)))
+
+==================
+include
+==================
+
+{% include "header.html" ignore missing with context %}
+{% include ["a.html", "b.html"] without context %}
+
+---
+
+(source_file
+  (include_statement
+    (lit_string)
+    (context_modifier))
+  (include_statement
+    (list
+      (lit_string)
+      (lit_string))
+    (context_modifier)))
+
+==================
+import and from import
+==================
+
+{% import "forms.html" as forms with context %}
+{% from "forms.html" import input as field, textarea, pass without context %}
+
+---
+
+(source_file
+  (import_statement
+    (lit_string)
+    (identifier)
+    (context_modifier))
+  (from_import_statement
+    (lit_string)
+    (imported_name
+      (identifier)
+      (identifier))
+    (imported_name
+      (identifier))
+    (imported_name
+      (identifier))
+    (context_modifier)))
+
+==================
+set
+==================
+
+{% set x = 1 %}
+{% set ns.found = true %}
+{% set a, b = b, a %}
+
+---
+
+(source_file
+  (set_statement
+    (identifier)
+    (integer))
+  (set_statement
+    (attribute
+      (identifier)
+      (identifier))
+    (bool))
+  (set_statement
+    (tuple
+      (identifier)
+      (identifier))
+    (tuple
+      (identifier)
+      (identifier))))
+
+==================
+set block with a filter
+==================
+
+{% set reply | trim %}body {{ x }}{% endset %}
+
+---
+
+(source_file
+  (set_block_statement
+    (identifier)
+    (filter_call
+      (identifier))
+    (identifier)))
+
+==================
+for loop with condition and else
+==================
+
+{% for key, value in data.items() if value recursive %}{{ loop.index }}{% else %}none{% endfor %}
+{% for (a, b) in 1, 2 %}{% endfor %}
+
+---
+
+(source_file
+  (for_statement
+    (tuple
+      (identifier)
+      (identifier))
+    (fn_call
+      (attribute
+        (identifier)
+        (identifier))
+      (argument_list))
+    (identifier)
+    (attribute
+      (identifier)
+      (identifier))
+    (else_clause))
+  (for_statement
+    (tuple
+      (identifier)
+      (identifier))
+    (tuple
+      (integer)
+      (integer))))
+
+==================
+if, elif and else
+==================
+
+{% if user is not defined %}a{% elif user.id in ids and not admin %}b{% else %}c{% endif %}
+
+---
+
+(source_file
+  (if_statement
+    (test_expression
+      (identifier)
+      (identifier))
+    (elif_clause
+      (binary_expression
+        (binary_expression
+          (attribute
+            (identifier)
+            (identifier))
+          (identifier))
+        (unary_expression
+          (identifier))))
+    (else_clause)))
+
+==================
+filter, with and autoescape blocks
+==================
+
+{% filter upper | replace('A', 'B') %}a{% endfilter %}
+{% with a=1, b=2 %}{% endwith %}
+{% autoescape false %}{% endautoescape %}
+
+---
+
+(source_file
+  (filter_statement
+    (filter_call
+      (identifier))
+    (filter_call
+      (identifier)
+      (argument_list
+        (lit_string)
+        (lit_string))))
+  (with_statement
+    (kwarg
+      (identifier)
+      (integer))
+    (kwarg
+      (identifier)
+      (integer)))
+  (autoescape_statement
+    (bool)))
+
+==================
+raw block
+==================
+
+{% raw %}{{ not parsed }} {% endfor %} {# open {% endraw %}
+{%- raw -%}{%- endraw -%}
+
+---
+
+(source_file
+  (raw_statement
+    (raw_content)
+    (end_raw))
+  (raw_statement
+    (end_raw)))
+
+==================
+other tags keep their arguments unparsed
+==================
+
+{% materialization incremental, adapter='x' %}
+{% trans %}Hello 100%{% endtrans %}
+{%- do log("a % b") -%}
+{% settings %}
+{% endif %}
+
+---
+
+(source_file
+  (jinja_expression
+    (tag_name))
+  (jinja_expression
+    (tag_name))
+  (jinja_expression
+    (tag_name))
+  (jinja_expression
+    (tag_name))
+  (jinja_expression
+    (tag_name))
+  (jinja_expression
+    (tag_name)))
+
+==================
+comments inside tags and blocks
+==================
+
+{% if a {# why #} %}{#- note -#}{% endif %}
+
+---
+
+(source_file
+  (if_statement
+    (identifier)
+    (comment)
+    (comment)))
+
+==================
+a macro that is never closed
+:error
+==================
+
+{% macro m() %}body
+
+---
+
+
+
+==================
+deeply nested blocks and parentheses
+==================
+
+{% if a %}{% if a %}{% if a %}{% if a %}{{ ((((((((a)))))))) }}{% endif %}{% endif %}{% endif %}{% endif %}
+
+---
+
+(source_file
+  (if_statement
+    (identifier)
+    (if_statement
+      (identifier)
+      (if_statement
+        (identifier)
+        (if_statement
+          (identifier)
+          (parenthesized_expression
+            (parenthesized_expression
+              (parenthesized_expression
+                (parenthesized_expression
+                  (parenthesized_expression
+                    (parenthesized_expression
+                      (parenthesized_expression
+                        (parenthesized_expression
+                          (identifier))))))))))))))
