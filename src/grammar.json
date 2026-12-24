@@ -1229,7 +1229,7 @@
           "name": "condition",
           "content": {
             "type": "SYMBOL",
-            "name": "_expression"
+            "name": "_expression_list"
           }
         },
         {
@@ -1321,7 +1321,7 @@
           "name": "condition",
           "content": {
             "type": "SYMBOL",
-            "name": "_expression"
+            "name": "_expression_list"
           }
         },
         {
@@ -1831,8 +1831,63 @@
       ]
     },
     "_tag_content": {
-      "type": "PATTERN",
-      "value": "[^%\\s]([^%]|%+[^%}])*"
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "PATTERN",
+                "value": "[^%\\s'\"]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "'([^'\\\\]|\\\\(.|\\r?\\n))*'|\"([^\"\\\\]|\\\\(.|\\r?\\n))*\""
+              }
+            ]
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[^%'\"]"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "'([^'\\\\]|\\\\(.|\\r?\\n))*'|\"([^\"\\\\]|\\\\(.|\\r?\\n))*\""
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "%+"
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[^%}'\"]"
+                        },
+                        {
+                          "type": "PATTERN",
+                          "value": "'([^'\\\\]|\\\\(.|\\r?\\n))*'|\"([^\"\\\\]|\\\\(.|\\r?\\n))*\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
     },
     "_expression": {
       "type": "CHOICE",
@@ -2005,7 +2060,7 @@
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "identifier"
+                      "name": "_target_item"
                     },
                     {
                       "type": "REPEAT",
@@ -2018,7 +2073,7 @@
                           },
                           {
                             "type": "SYMBOL",
-                            "name": "identifier"
+                            "name": "_target_item"
                           }
                         ]
                       }
@@ -2056,7 +2111,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "identifier"
+                "name": "_target_item"
               },
               {
                 "type": "REPEAT1",
@@ -2072,7 +2127,7 @@
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "identifier"
+                        "name": "_target_item"
                       }
                     ]
                   }
@@ -2092,6 +2147,24 @@
               }
             ]
           }
+        }
+      ]
+    },
+    "_target_item": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_namespace_target"
+          },
+          "named": true,
+          "value": "attribute"
         }
       ]
     },
@@ -2730,7 +2803,7 @@
                       "members": [
                         {
                           "type": "SYMBOL",
-                          "name": "identifier"
+                          "name": "_test_reference"
                         },
                         {
                           "type": "SYMBOL",
@@ -2866,7 +2939,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_expression"
+                  "name": "_expression_list"
                 },
                 {
                   "type": "SYMBOL",
@@ -3064,6 +3137,147 @@
           "value": ")"
         }
       ]
+    },
+    "_test_reference": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_test_attribute"
+          },
+          "named": true,
+          "value": "attribute"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_test_subscript"
+          },
+          "named": true,
+          "value": "subscript"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_test_call"
+          },
+          "named": true,
+          "value": "fn_call"
+        }
+      ]
+    },
+    "_test_attribute": {
+      "type": "PREC",
+      "value": 12,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "object",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_test_reference"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "attribute",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "integer"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "_test_subscript": {
+      "type": "PREC",
+      "value": 12,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "object",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_test_reference"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "["
+          },
+          {
+            "type": "FIELD",
+            "name": "index",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "slice"
+                }
+              ]
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "]"
+          }
+        ]
+      }
+    },
+    "_test_call": {
+      "type": "PREC",
+      "value": 12,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "fn_name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_test_reference"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "argument_list",
+            "content": {
+              "type": "SYMBOL",
+              "name": "argument_list"
+            }
+          }
+        ]
+      }
     },
     "splat": {
       "type": "SEQ",
@@ -3509,11 +3723,20 @@
             ]
           },
           {
-            "type": "REPEAT1",
-            "content": {
-              "type": "PATTERN",
-              "value": "_?[0-9]+"
-            }
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "REPEAT1",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "_?[0-9]+"
+                }
+              },
+              {
+                "type": "PATTERN",
+                "value": "0([bB](_?[01])+|[oO](_?[0-7])+|[xX](_?[0-9a-fA-F])+)"
+              }
+            ]
           }
         ]
       }

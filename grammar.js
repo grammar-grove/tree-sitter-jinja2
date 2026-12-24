@@ -176,14 +176,14 @@ module.exports = grammar({
     if_statement: ($) =>
       seq(
         tag($, "if"),
-        field("condition", $._expression),
+        field("condition", $._expression_list),
         alias($._tag_end, "%}"),
         repeat(choice($._node, $.elif_clause, $.else_clause)),
         endTag($, "endif"),
       ),
 
     // The clauses are only their tag: what follows stays in the enclosing statement.
-    elif_clause: ($) => seq(tag($, "elif"), field("condition", $._expression), alias($._tag_end, "%}")),
+    elif_clause: ($) => seq(tag($, "elif"), field("condition", $._expression_list), alias($._tag_end, "%}")),
 
     else_clause: ($) => seq(tag($, "else"), alias($._tag_end, "%}")),
 
@@ -221,7 +221,13 @@ module.exports = grammar({
         alias($._tag_end, "%}"),
       ),
 
-    _tag_content: (_) => /[^%\s]([^%]|%+[^%}])*/,
+    // A string is taken whole, so that a `%}` inside one does not close the tag.
+    _tag_content: (_) => {
+      const string = /'([^'\\]|\\(.|\r?\n))*'|"([^"\\]|\\(.|\r?\n))*"/;
+      return token(
+        seq(choice(/[^%\s'"]/, string), repeat(choice(/[^%'"]/, string, seq(/%+/, choice(/[^%}'"]/, string))))),
+      );
+    },
 
     // ---------------------------------------------------------------------------
     // Expressions
@@ -241,9 +247,11 @@ module.exports = grammar({
 
     _target_tuple: ($) =>
       choice(
-        seq("(", commaList($.identifier), ")"),
-        prec.right(seq($.identifier, repeat1(prec.right(seq(",", $.identifier))), optional(","))),
+        seq("(", commaList($._target_item), ")"),
+        prec.right(seq($._target_item, repeat1(prec.right(seq(",", $._target_item))), optional(","))),
       ),
+
+    _target_item: ($) => choice($.identifier, alias($._namespace_target, $.attribute)),
 
     _operand: ($) =>
       choice($._primary, $.unary_expression, $.binary_expression, $.filter_expression, $.test_expression),
@@ -323,7 +331,10 @@ module.exports = grammar({
           optional(
             choice(
               field("arguments", $.argument_list),
-              field("argument", choice($.identifier, $.lit_string, $.integer, $.float, $.bool, $.none, $.list, $.dict)),
+              field(
+                "argument",
+                choice($._test_reference, $.lit_string, $.integer, $.float, $.bool, $.none, $.list, $.dict),
+              ),
             ),
           ),
         ),
@@ -335,7 +346,10 @@ module.exports = grammar({
       prec(PREC.postfix, seq(field("object", $._primary), ".", field("attribute", choice($.identifier, $.integer)))),
 
     subscript: ($) =>
-      prec(PREC.postfix, seq(field("object", $._primary), "[", field("index", choice($._expression, $.slice)), "]")),
+      prec(
+        PREC.postfix,
+        seq(field("object", $._primary), "[", field("index", choice($._expression_list, $.slice)), "]"),
+      ),
 
     slice: ($) =>
       seq(
@@ -348,6 +362,31 @@ module.exports = grammar({
     fn_call: ($) => prec(PREC.postfix, seq(field("fn_name", $._callee), field("argument_list", $.argument_list))),
 
     argument_list: ($) => seq("(", commaList(choice($._expression, $.kwarg, $.splat)), ")"),
+
+    // A test's argument written without parentheses: a literal, or a name and what is reached from it. It cannot
+    // start with `(`, which opens the test's argument list.
+    _test_reference: ($) =>
+      choice(
+        $.identifier,
+        alias($._test_attribute, $.attribute),
+        alias($._test_subscript, $.subscript),
+        alias($._test_call, $.fn_call),
+      ),
+
+    _test_attribute: ($) =>
+      prec(
+        PREC.postfix,
+        seq(field("object", $._test_reference), ".", field("attribute", choice($.identifier, $.integer))),
+      ),
+
+    _test_subscript: ($) =>
+      prec(
+        PREC.postfix,
+        seq(field("object", $._test_reference), "[", field("index", choice($._expression, $.slice)), "]"),
+      ),
+
+    _test_call: ($) =>
+      prec(PREC.postfix, seq(field("fn_name", $._test_reference), field("argument_list", $.argument_list))),
 
     splat: ($) => seq(choice("*", "**"), $._expression),
 
@@ -384,7 +423,8 @@ module.exports = grammar({
     identifier: (_) => /[_\p{XID_Start}]\p{XID_Continue}*/,
 
     // A sign directly in front of a number is part of the literal.
-    integer: (_) => token(seq(optional(/[+-]/), repeat1(/_?[0-9]+/))),
+    integer: (_) =>
+      token(seq(optional(/[+-]/), choice(repeat1(/_?[0-9]+/), /0([bB](_?[01])+|[oO](_?[0-7])+|[xX](_?[0-9a-fA-F])+)/))),
 
     float: (_) => {
       const digits = repeat1(/[0-9]+_?/);

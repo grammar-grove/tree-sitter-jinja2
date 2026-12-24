@@ -6,3 +6,14 @@
 {#         ^ reference.module #}
 {% from "macros/ui.html" import button %}
 {#       ^ reference.module #}
+{% include ['boards/red.html', "boards/any.html"] %}
+{#           ^ reference.module #}
+{#                              ^ reference.module #}
+{% include ('a/one.html', 'a/two.html') ignore missing %}
+{#           ^ reference.module #}
+{#                         ^ reference.module #}
+{% include 'wide.html' if wide else 'slim.html' %}
+{#          ^ reference.module #}
+{#                                   ^ reference.module #}
+{% extends shell if shell else "plain.html" %}
+{#                              ^ reference.module #}

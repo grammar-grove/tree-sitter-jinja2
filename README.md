@@ -31,6 +31,13 @@ mise run format
 The grammar parses expressions and the built-in statements, which nest. Any other tag, extension tags included, is a
 flat `jinja_expression` node whose arguments are not parsed. A built-in statement that is never closed is an error.
 
+## Known limitations
+
+Both are settings of the environment that renders a template, which the template's text does not determine:
+
+- Line statements and line comments (`line_statement_prefix`, `line_comment_prefix`) are read as text.
+- Custom delimiters are not recognized.
+
 Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
 pins commits by SHA.
 

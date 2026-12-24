@@ -1435,6 +1435,10 @@
         "required": false,
         "types": [
           {
+            "type": "attribute",
+            "named": true
+          },
+          {
             "type": "bool",
             "named": true
           },
@@ -1444,6 +1448,10 @@
           },
           {
             "type": "float",
+            "named": true
+          },
+          {
+            "type": "fn_call",
             "named": true
           },
           {
@@ -1464,6 +1472,10 @@
           },
           {
             "type": "none",
+            "named": true
+          },
+          {
+            "type": "subscript",
             "named": true
           }
         ]

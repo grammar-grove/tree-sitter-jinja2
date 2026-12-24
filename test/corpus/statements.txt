@@ -339,3 +339,103 @@ deeply nested blocks and parentheses
                       (parenthesized_expression
                         (parenthesized_expression
                           (identifier))))))))))))))
+
+================================================================================
+a test argument reached from a name
+================================================================================
+
+{{ a is sameas b.c }}{{ a is eq d[0] }}{{ a is in e() and f }}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (test_expression
+    (identifier)
+    (identifier)
+    (attribute
+      (identifier)
+      (identifier)))
+  (test_expression
+    (identifier)
+    (identifier)
+    (subscript
+      (identifier)
+      (integer)))
+  (binary_expression
+    (test_expression
+      (identifier)
+      (identifier)
+      (fn_call
+        (identifier)
+        (argument_list)))
+    (identifier)))
+
+================================================================================
+a percent sign and a closing marker inside the string of another tag
+================================================================================
+
+{% do log("100%}", 5 % 2) %}{{ x }}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (jinja_expression
+    (tag_name))
+  (identifier))
+
+================================================================================
+tuples as conditions and as a subscript
+================================================================================
+
+{% if a, b %}{% elif c, d %}{% endif %}{{ grid[1, 2] }}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (tuple
+      (identifier)
+      (identifier))
+    (elif_clause
+      (tuple
+        (identifier)
+        (identifier))))
+  (subscript
+    (identifier)
+    (tuple
+      (integer)
+      (integer))))
+
+================================================================================
+a namespace attribute among several assignment targets
+================================================================================
+
+{% set count, ns.total = 1, 2 %}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (set_statement
+    (tuple
+      (identifier)
+      (attribute
+        (identifier)
+        (identifier)))
+    (tuple
+      (integer)
+      (integer))))
+
+================================================================================
+binary, octal and hexadecimal integers
+================================================================================
+
+{{ 0b1_0 + 0o17 - 0XfF }}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binary_expression
+    (binary_expression
+      (integer)
+      (integer))
+    (integer)))
