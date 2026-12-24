@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jinja2",
+      "camelcase": "Jinja2",
+      "scope": "source.jinja2",
+      "path": ".",
+      "file-types": ["j2", "jinja", "jinja2"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^(jinja|jinja2)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.3.0",
+    "license": "Apache-2.0 AND MIT",
+    "description": "Jinja2 grammar for tree-sitter",
+    "authors": [{ "name": "dbt Labs" }, { "name": "Na'aman Hirschfeld" }],
+    "links": { "repository": "https://github.com/grammar-grove/tree-sitter-jinja2" }
+  }
+}

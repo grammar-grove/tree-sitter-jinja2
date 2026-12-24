@@ -1,25 +1,40 @@
-## Understanding tree-sitter-jinja2
+# tree-sitter-jinja2
 
-This Jinja2 grammar for tree-sitter is currently incomplete.
+[![CI](https://github.com/grammar-grove/tree-sitter-jinja2/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-jinja2/actions/workflows/ci.yml)
 
-## Getting started
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Jinja2, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-### demo
-To run the built-in tree-sitter demo for this grammar:
+## Origin
 
-- make sure the docker daemon is running
-- run `make demo`
+Forked from [Goldziher/tree-sitter-jinja2](https://github.com/Goldziher/tree-sitter-jinja2). Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Join the dbt Community
+## Use
 
-- Be part of the conversation in the [dbt Community Slack](http://community.getdbt.com/)
-- Read more on the [dbt Community Discourse](https://discourse.getdbt.com)
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-## Reporting bugs and contributing code
+## Develop
 
-- Want to report a bug or request a feature? Let us know and open [an issue](https://github.com/dbt-labs/tree-sitter-jinja2/issues/new/choose)
-- Want to help us build dbt? Check out the [Contributing Guide](https://github.com/dbt-labs/tree-sitter-jinja2/blob/HEAD/CONTRIBUTING.md)
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-## Code of Conduct
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-Everyone interacting in the dbt project's codebases, issue trackers, chat rooms, and mailing lists is expected to follow the [dbt Code of Conduct](https://community.getdbt.com/code-of-conduct).
+The grammar parses expressions and the built-in statements, which nest. Any other tag, extension tags included, is a
+flat `jinja_expression` node whose arguments are not parsed. A built-in statement that is never closed is an error.
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+Upstream's work is under the [Apache License 2.0](LICENSE-Apache-2.0), with upstream's authorship retained; our changes
+are under the [MIT License](LICENSE). [NOTICE](NOTICE) lists the modified files.

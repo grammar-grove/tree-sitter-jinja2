@@ -1,0 +1,14 @@
+tree-sitter-jinja2
+
+This product includes tree-sitter-jinja2 by dbt Labs, Inc. (https://github.com/dbt-labs/tree-sitter-jinja2), with the
+changes of https://github.com/Goldziher/tree-sitter-jinja2, licensed under the Apache License, Version 2.0; see
+LICENSE-Apache-2.0.
+
+Modifications were made to upstream's files at commit 6045896c03da9b57218f89ae3f284d55e8b1ecce:
+
+- grammar.js: rewritten to parse Jinja's statements and expression language.
+- test/corpus/: updated for the new tree shape, with new cases.
+- LICENSE was renamed to LICENSE-Apache-2.0, unchanged. The files under src/ are regenerated.
+
+queries/, test/highlight/ and test/tags/ are not part of upstream's work and are licensed under the MIT License; see
+LICENSE, which also covers the modifications listed above.
