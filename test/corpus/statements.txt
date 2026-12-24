@@ -241,7 +241,7 @@ filter, with and autoescape blocks
 raw block
 ==================
 
-{% raw %}{{ not parsed }} {% endfor %} {# open {% endraw %}
+{% raw %}{{ not parsed }} {% endfor %} {# open #} {# never closed {% endraw %}
 {%- raw -%}{%- endraw -%}
 
 ---

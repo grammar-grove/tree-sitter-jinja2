@@ -23,14 +23,14 @@ module.exports = grammar({
 
   word: ($) => $.identifier,
 
-  extras: ($) => [/\s/, $.comment],
+  extras: ($) => [/\s/, $.comment, $._unterminated_comment],
 
   supertypes: ($) => [$._statement, $._operand],
 
   rules: {
     source_file: ($) => repeat($._node),
 
-    _node: ($) => choice($._output, $._statement, $._text, $._unterminated_comment),
+    _node: ($) => choice($._output, $._statement, $._text),
 
     _output: ($) => seq(alias($._output_start, "{{"), $._expression_list, alias($._output_end, "}}")),
 
@@ -208,7 +208,8 @@ module.exports = grammar({
     raw_statement: ($) =>
       seq(tag($, "raw"), alias($._tag_end, "%}"), optional($.raw_content), alias($._end_raw, $.end_raw)),
 
-    raw_content: (_) => repeat1(choice(/[^{\s][^{]*/, "{")),
+    // `{#` is content here, not the start of a comment that could swallow the end tag.
+    raw_content: (_) => repeat1(choice(/[^{\s][^{]*/, "{", token(prec(2, "{#")))),
 
     _end_raw: (_) => token(prec(1, /\{%[-+]?\s*endraw\s*[-+]?%\}/)),
 

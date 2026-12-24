@@ -24,10 +24,6 @@
         {
           "type": "SYMBOL",
           "name": "_text"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_unterminated_comment"
         }
       ]
     },
@@ -1747,6 +1743,17 @@
           {
             "type": "STRING",
             "value": "{"
+          },
+          {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 2,
+              "content": {
+                "type": "STRING",
+                "value": "{#"
+              }
+            }
           }
         ]
       }
@@ -3625,6 +3632,10 @@
     {
       "type": "SYMBOL",
       "name": "comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_unterminated_comment"
     }
   ],
   "conflicts": [],
