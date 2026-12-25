@@ -439,3 +439,25 @@ binary, octal and hexadecimal integers
       (integer)
       (integer))
     (integer)))
+
+================================================================================
+Nested and one-element tuple targets
+================================================================================
+
+{% set (a, (b, c)) = x %}
+{% for a, in rows %}{% endfor %}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (set_statement
+    name: (tuple
+      (identifier)
+      (tuple
+        (identifier)
+        (identifier)))
+    value: (identifier))
+  (for_statement
+    target: (tuple
+      (identifier))
+    iterable: (identifier)))

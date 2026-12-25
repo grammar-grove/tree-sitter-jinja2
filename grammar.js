@@ -245,13 +245,17 @@ module.exports = grammar({
 
     _namespace_target: ($) => seq(field("object", $.identifier), ".", field("attribute", $.identifier)),
 
+    // A tuple target, with or without parentheses. Parenthesized ones nest, and `a,` is a tuple of one.
     _target_tuple: ($) =>
       choice(
-        seq("(", commaList($._target_item), ")"),
-        prec.right(seq($._target_item, repeat1(prec.right(seq(",", $._target_item))), optional(","))),
+        $._parenthesized_target,
+        prec.right(seq($._target_item, ",", optional(seq(commaSeparated(prec.right($._target_item)), optional(","))))),
       ),
 
-    _target_item: ($) => choice($.identifier, alias($._namespace_target, $.attribute)),
+    _parenthesized_target: ($) => seq("(", commaList($._target_item), ")"),
+
+    _target_item: ($) =>
+      choice($.identifier, alias($._namespace_target, $.attribute), alias($._parenthesized_target, $.tuple)),
 
     _operand: ($) =>
       choice($._primary, $.unary_expression, $.binary_expression, $.filter_expression, $.test_expression),
@@ -348,8 +352,19 @@ module.exports = grammar({
     subscript: ($) =>
       prec(
         PREC.postfix,
-        seq(field("object", $._primary), "[", field("index", choice($._expression_list, $.slice)), "]"),
+        seq(
+          field("object", $._primary),
+          "[",
+          field("index", choice($._expression, $.slice, alias($._subscript_tuple, $.tuple))),
+          "]",
+        ),
       ),
+
+    // Several indexes, any of which may be a slice: `a[1:2, 3]`.
+    _subscript_tuple: ($) => {
+      const index = choice($._expression, $.slice);
+      return seq(index, ",", commaList(index));
+    },
 
     slice: ($) =>
       seq(
@@ -449,6 +464,15 @@ module.exports = grammar({
  */
 function commaList(rule) {
   return optional(seq(rule, repeat(seq(",", rule)), optional(",")));
+}
+
+/**
+ * One or more of a rule, separated by commas.
+ *
+ * @param {RuleOrLiteral} rule
+ */
+function commaSeparated(rule) {
+  return seq(rule, repeat(prec.right(seq(",", rule))));
 }
 
 /**

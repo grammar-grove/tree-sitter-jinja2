@@ -1549,6 +1549,10 @@
         {
           "type": "conditional_expression",
           "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
         }
       ]
     }

@@ -171,3 +171,25 @@ a { b {x} }} %} {
 ---
 
 (source_file)
+
+================================================================================
+Slices in a subscript of several indexes
+================================================================================
+
+{{ a[1:2, 3] }}{{ a[b, :] }}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (subscript
+    object: (identifier)
+    index: (tuple
+      (slice
+        start: (integer)
+        stop: (integer))
+      (integer)))
+  (subscript
+    object: (identifier)
+    index: (tuple
+      (identifier)
+      (slice))))
